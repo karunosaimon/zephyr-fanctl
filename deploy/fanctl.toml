@@ -1,0 +1,22 @@
+# Example fanctl config (install to /etc/fanctl/fanctl.toml).
+# Comfort policy (spec 03): anchors from the 2026-11-26 vBIOS observation
+# sweep (native: flat 41 % to 52 C, steady ~50-54 % at 72-75 C, peak 75 C
+# under full load) plus ~10 points of margin in the mid range (option B).
+# Deadband 2 points kills the 41<->42 % idle duty oscillation.
+
+poll_interval_ms = 1000
+log_file = "/var/log/fanctl/fanctl.jsonl"
+metrics_addr = ""            # e.g. "127.0.0.1:9187"
+hard_limit_c = 80
+
+[[gpu]]
+# UUID match for exactness (find yours: nvidia-smi --query-gpu=uuid --format=csv).
+match = "uuid:GPU-<your-uuid>"
+fan = 0
+policy = "comfort"
+points = [[25, 41], [55, 45], [65, 55], [72, 65], [78, 80]]
+min_duty = 0
+max_duty = 100
+slew_limit = 10
+deadband = 2
+stuck_rpm_floor = 800

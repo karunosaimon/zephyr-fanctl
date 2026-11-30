@@ -1,0 +1,16 @@
+[Unit]
+Description=fanctl — NVML GPU fan controller daemon
+After=multi-user.target
+
+[Service]
+Type=simple
+# Validate config + hardware before the loop starts.
+ExecStartPre=/usr/bin/fanctl check --config /etc/fanctl/fanctl.toml
+ExecStart=/usr/bin/fanctl daemon --config /etc/fanctl/fanctl.toml
+Restart=always
+RestartSec=2
+# fanctl restores vBIOS auto control on SIGTERM (systemd stop).
+# After an unclean kill -9 the card keeps its last manual duty until reboot.
+
+[Install]
+WantedBy=multi-user.target
